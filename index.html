@@ -51,6 +51,18 @@
   .course-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 8px 12px; border-bottom: 1px solid #1e293b; background: #0b1224; }
   #orbit { background: #050816; border: 1px solid #1e293b; }
   #frame { flex: 1; width: 100%; border: 0; background: #050816; }
+
+  #state-gate { position: fixed; inset: 0; z-index: 40; overflow: auto; background: rgba(5, 8, 22, 0.97); padding: 16px 16px 32px; }
+  #state-gate[hidden] { display: none; }
+  #state-gate h2 { margin: 0; color: #22d3ee; font-size: 1.35rem; }
+  #state-gate .lead { max-width: 40rem; }
+  .state-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr)); gap: 8px; margin-top: 14px; max-width: 64rem; }
+  .state-grid button { min-height: 44px; text-align: left; background: #050816; border: 1px solid #1e293b; border-radius: 12px; padding: 8px 10px; font-weight: 700; }
+  .state-grid button[aria-pressed="true"] { background: #22d3ee; color: #050816; border-color: #22d3ee; }
+  #fly-state { margin-top: 14px; min-height: 44px; border: 0; border-radius: 12px; background: #22d3ee; color: #050816; font-weight: 800; padding: 8px 16px; }
+  #fly-state:disabled { opacity: 0.4; }
+  #change-state { margin-top: 8px; width: 100%; min-height: 40px; border-radius: 12px; background: #050816; border: 1px solid #22d3ee; color: #22d3ee; font-weight: 700; }
+
   @media (max-width: 700px) {
     .pads { display: flex; }
     .panel { max-height: 42vh; }
@@ -63,6 +75,8 @@
 <aside class="panel">
   <h1>MARRA Academy</h1>
   <p class="lead">Fly the saucer flat between worlds. Click a world to fly there. Land to open the course.</p>
+  <p id="state-line" class="lead">Choose a state before the first launch.</p>
+  <button id="change-state" type="button">Change state</button>
   <div id="worlds"></div>
 </aside>
 <aside class="hud">
@@ -88,6 +102,108 @@
   </div>
   <iframe id="frame" title="MARRA Academy course"></iframe>
 </div>
-<script type="module" src="game.js?v=3"></script>
+<div id="state-gate">
+  <h2>Choose the state you will learn in</h2>
+  <p class="lead">The saucer does not launch until you pick one. Every landing teaches that state's tax, title, and landlord rules. You can change it before the next mission.</p>
+  <div class="state-grid" id="state-grid">
+<button type="button" data-code="AL" data-name="Alabama">Alabama</button>
+<button type="button" data-code="AK" data-name="Alaska">Alaska</button>
+<button type="button" data-code="AZ" data-name="Arizona">Arizona</button>
+<button type="button" data-code="AR" data-name="Arkansas">Arkansas</button>
+<button type="button" data-code="CA" data-name="California">California</button>
+<button type="button" data-code="CO" data-name="Colorado">Colorado</button>
+<button type="button" data-code="CT" data-name="Connecticut">Connecticut</button>
+<button type="button" data-code="DE" data-name="Delaware">Delaware</button>
+<button type="button" data-code="DC" data-name="District of Columbia">District of Columbia</button>
+<button type="button" data-code="FL" data-name="Florida">Florida</button>
+<button type="button" data-code="GA" data-name="Georgia">Georgia</button>
+<button type="button" data-code="HI" data-name="Hawaii">Hawaii</button>
+<button type="button" data-code="ID" data-name="Idaho">Idaho</button>
+<button type="button" data-code="IL" data-name="Illinois">Illinois</button>
+<button type="button" data-code="IN" data-name="Indiana">Indiana</button>
+<button type="button" data-code="IA" data-name="Iowa">Iowa</button>
+<button type="button" data-code="KS" data-name="Kansas">Kansas</button>
+<button type="button" data-code="KY" data-name="Kentucky">Kentucky</button>
+<button type="button" data-code="LA" data-name="Louisiana">Louisiana</button>
+<button type="button" data-code="ME" data-name="Maine">Maine</button>
+<button type="button" data-code="MD" data-name="Maryland">Maryland</button>
+<button type="button" data-code="MA" data-name="Massachusetts">Massachusetts</button>
+<button type="button" data-code="MI" data-name="Michigan">Michigan</button>
+<button type="button" data-code="MN" data-name="Minnesota">Minnesota</button>
+<button type="button" data-code="MS" data-name="Mississippi">Mississippi</button>
+<button type="button" data-code="MO" data-name="Missouri">Missouri</button>
+<button type="button" data-code="MT" data-name="Montana">Montana</button>
+<button type="button" data-code="NE" data-name="Nebraska">Nebraska</button>
+<button type="button" data-code="NV" data-name="Nevada">Nevada</button>
+<button type="button" data-code="NH" data-name="New Hampshire">New Hampshire</button>
+<button type="button" data-code="NJ" data-name="New Jersey">New Jersey</button>
+<button type="button" data-code="NM" data-name="New Mexico">New Mexico</button>
+<button type="button" data-code="NY" data-name="New York">New York</button>
+<button type="button" data-code="NC" data-name="North Carolina">North Carolina</button>
+<button type="button" data-code="ND" data-name="North Dakota">North Dakota</button>
+<button type="button" data-code="OH" data-name="Ohio">Ohio</button>
+<button type="button" data-code="OK" data-name="Oklahoma">Oklahoma</button>
+<button type="button" data-code="OR" data-name="Oregon">Oregon</button>
+<button type="button" data-code="PA" data-name="Pennsylvania">Pennsylvania</button>
+<button type="button" data-code="RI" data-name="Rhode Island">Rhode Island</button>
+<button type="button" data-code="SC" data-name="South Carolina">South Carolina</button>
+<button type="button" data-code="SD" data-name="South Dakota">South Dakota</button>
+<button type="button" data-code="TN" data-name="Tennessee">Tennessee</button>
+<button type="button" data-code="TX" data-name="Texas">Texas</button>
+<button type="button" data-code="UT" data-name="Utah">Utah</button>
+<button type="button" data-code="VT" data-name="Vermont">Vermont</button>
+<button type="button" data-code="VA" data-name="Virginia">Virginia</button>
+<button type="button" data-code="WA" data-name="Washington">Washington</button>
+<button type="button" data-code="WV" data-name="West Virginia">West Virginia</button>
+<button type="button" data-code="WI" data-name="Wisconsin">Wisconsin</button>
+<button type="button" data-code="WY" data-name="Wyoming">Wyoming</button>
+  </div>
+  <button id="fly-state" type="button" disabled>Pick a state to fly</button>
+</div>
+<script>
+const STATE_KEY = "marra_state_desk_v1";
+const gate = document.querySelector("#state-gate");
+const fly = document.querySelector("#fly-state");
+const line = document.querySelector("#state-line");
+const course = document.querySelector("#course");
+const frame = document.querySelector("#frame");
+let picked = null;
+function readSave() {
+  try { return JSON.parse(localStorage.getItem(STATE_KEY) || "") || null; } catch { return null; }
+}
+function writeCode(code) {
+  const prev = readSave() || { answers: {}, gates: {} };
+  localStorage.setItem(STATE_KEY, JSON.stringify({ ...prev, code, answers: prev.answers || {}, gates: prev.gates || {} }));
+}
+function holdFlight() {
+  course.hidden = false;
+  frame.src = "about:blank";
+}
+function showGate() {
+  gate.hidden = false;
+  holdFlight();
+}
+function begin(code, name) {
+  writeCode(code);
+  line.textContent = "Learning in " + name + ". Land on a world to open that state's lesson.";
+  gate.hidden = true;
+  frame.src = "about:blank";
+  course.hidden = true;
+}
+document.querySelectorAll("#state-grid button").forEach((button) => {
+  button.addEventListener("click", () => {
+    picked = { code: button.dataset.code, name: button.dataset.name };
+    document.querySelectorAll("#state-grid button").forEach((other) => {
+      other.setAttribute("aria-pressed", other === button ? "true" : "false");
+    });
+    fly.disabled = false;
+    fly.textContent = "Fly " + picked.name;
+  });
+});
+fly.addEventListener("click", () => { if (picked) begin(picked.code, picked.name); });
+document.querySelector("#change-state").addEventListener("click", showGate);
+holdFlight();
+</script>
+<script type="module" src="game.js?v=4"></script>
 </body>
 </html>
