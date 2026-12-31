@@ -1,5 +1,5 @@
 const parts = await Promise.all([0, 1, 2, 3].map(async (i) => {
-  const response = await fetch(new URL(`g${i}.txt`, import.meta.url));
+  const response = await fetch(new URL(`g${i}.txt?v=3`, import.meta.url));
   if (!response.ok) throw new Error(`missing g${i}.txt`);
   return response.text();
 }));
