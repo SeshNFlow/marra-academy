@@ -52,7 +52,7 @@
   #orbit { background: #050816; border: 1px solid #1e293b; }
   #frame { flex: 1; width: 100%; border: 0; background: #050816; }
 
-  #state-gate { position: fixed; inset: 0; z-index: 40; overflow: auto; background: rgba(5, 8, 22, 0.97); padding: 16px 16px 32px; }
+  #state-gate { position: fixed; z-index: 40; left: 12px; right: 12px; bottom: 12px; max-height: 42vh; overflow: auto; background: rgba(8, 14, 32, 0.94); border: 1px solid #22d3ee; border-radius: 16px; padding: 12px 12px 16px; }
   #state-gate[hidden] { display: none; }
   #state-gate h2 { margin: 0; color: #22d3ee; font-size: 1.35rem; }
   #state-gate .lead { max-width: 40rem; }
@@ -104,7 +104,7 @@
 </div>
 <div id="state-gate">
   <h2>Choose the state you will learn in</h2>
-  <p class="lead">The saucer does not launch until you pick one. Every landing teaches that state's tax, title, and landlord rules. You can change it before the next mission.</p>
+  <p class="lead">The saucer is already in flight. Pick a state, then land on a world.</p>
   <div class="state-grid" id="state-grid">
 <button type="button" data-code="AL" data-name="Alabama">Alabama</button>
 <button type="button" data-code="AK" data-name="Alaska">Alaska</button>
@@ -176,7 +176,7 @@ function writeCode(code) {
   localStorage.setItem(STATE_KEY, JSON.stringify({ ...prev, code, answers: prev.answers || {}, gates: prev.gates || {} }));
 }
 function holdFlight() {
-  course.hidden = false;
+  course.hidden = true;
   frame.src = "about:blank";
 }
 function showGate() {
@@ -202,7 +202,16 @@ document.querySelectorAll("#state-grid button").forEach((button) => {
 });
 fly.addEventListener("click", () => { if (picked) begin(picked.code, picked.name); });
 document.querySelector("#change-state").addEventListener("click", showGate);
-holdFlight();
+document.querySelector("#land").addEventListener("click", (event) => {
+  if (readSave()?.code) return;
+  event.stopImmediatePropagation();
+  event.preventDefault();
+  showGate();
+}, true);
+const saved = readSave();
+const savedButton = saved?.code ? document.querySelector('#state-grid button[data-code="' + saved.code + '"]') : null;
+if (savedButton) begin(saved.code, savedButton.dataset.name);
+else holdFlight();
 </script>
 <script type="module" src="game.js?v=4"></script>
 </body>
